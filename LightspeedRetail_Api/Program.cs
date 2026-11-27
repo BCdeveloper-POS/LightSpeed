@@ -18,11 +18,11 @@ namespace LightspeedRetail_Api
                 pOSSettings.IntializeStoreSettings();
                 foreach (POSSetting posDetail in pOSSettings.PosDetails)
                 {
-                    if (posDetail.StoreSettings.StoreId == 13541 )
-                    {
-                        Console.WriteLine("fetching storeid" + posDetail.StoreSettings.StoreId);
-                    }
-                    else { continue; }
+                    //if (posDetail.StoreSettings.StoreId == 13541 )
+                    //{
+                    //    Console.WriteLine("fetching storeid" + posDetail.StoreSettings.StoreId);
+                    //}
+                    //else { continue; }
                     try
                     {
                         if (posDetail.PosName.ToUpper() == "LIGHTSPEED")
