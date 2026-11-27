@@ -12,18 +12,17 @@ namespace LightspeedRetail_Api
             string lightspeedAPIkey = ConfigurationManager.AppSettings["lightspeedAPIkey"];
             string lightspeedRSeries = ConfigurationManager.AppSettings["lightspeedRSeries"];
 
-
             try
             {
                 POSSettings pOSSettings = new POSSettings();
                 pOSSettings.IntializeStoreSettings();
                 foreach (POSSetting posDetail in pOSSettings.PosDetails)
                 {
-                    //if ( posDetail.StoreSettings.StoreId == 13248 )
-                    //{
-                    //    Console.WriteLine("fetching storeid" + posDetail.StoreSettings.StoreId);
-                    //}
-                    //else { continue; }
+                    if (posDetail.StoreSettings.StoreId == 13541 )
+                    {
+                        Console.WriteLine("fetching storeid" + posDetail.StoreSettings.StoreId);
+                    }
+                    else { continue; }
                     try
                     {
                         if (posDetail.PosName.ToUpper() == "LIGHTSPEED")
@@ -44,7 +43,7 @@ namespace LightspeedRetail_Api
                             }
 
                             // Rseries stores can handled without appconfig 
-                            else if (!string.IsNullOrEmpty(posDetail.Refresh_token))
+                            else if (!string.IsNullOrEmpty(posDetail.Refresh_token) )
                             {
                                 clsLightSpeedRSeries rSeries = new clsLightSpeedRSeries(posDetail.StoreSettings.StoreId, posDetail.StoreSettings.POSSettings.tax, posDetail.StoreSettings.POSSettings.BaseUrl, posDetail.StoreSettings.POSSettings.ClientId, posDetail.StoreSettings.POSSettings.ClientSecret, posDetail.StoreSettings.POSSettings.AccountID, posDetail.Refresh_token, posDetail.StoreSettings.POSSettings.shopID, posDetail.config);
                                 rSeries.RunAsync().GetAwaiter().GetResult();
