@@ -18,7 +18,7 @@ namespace LightspeedRetail_Api
                 pOSSettings.IntializeStoreSettings();
                 foreach (POSSetting posDetail in pOSSettings.PosDetails)
                 {
-                    //if (posDetail.StoreSettings.StoreId == 13541 )
+                    //if (posDetail.StoreSettings.StoreId == 13490)
                     //{
                     //    Console.WriteLine("fetching storeid" + posDetail.StoreSettings.StoreId);
                     //}
